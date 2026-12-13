@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03203D">
+<title>Leave a review · The Liturgical Classroom</title>
+<meta name="description" content="Read The Liturgical Classroom? Tell Adam Bond what you think.">
+<link rel="icon" href="assets/img/Pug-for-Navy-Backgrounds_Favicon_512x512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="https://www.attendingtowhatmatters.com/" aria-label="Attending to What Matters, main site">
+    <img src="assets/img/Pug-for-Navy-Backgrounds_Square-Icon_1024x1024.png" alt="" width="44" height="44">
+    <span>Attending to<br>What Matters</span>
+  </a>
+  <a class="btn btn-sky btn-small" href="index.html">About the eBook</a>
+</header>
+
+<main id="main">
+  <section class="section hero" aria-labelledby="r-h">
+    <div class="hero-copy">
+      <h1 id="r-h" class="display on-board">Leave a review</h1>
+      <p class="fast on-board">I read every one.</p>
+      <p class="on-board-body">If <cite>The Liturgical Classroom</cite> helped you, would you take a minute to tell me how? Your review helps other teachers find practical help. With your permission, I may share it on this site.</p>
+    </div>
+    <div class="mat hero-mat">
+      <img class="cover" src="assets/img/liturgical-classroom-cover-640x1024.jpg" width="640" height="1024" alt="Cover of The Liturgical Classroom by Adam Bond">
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rf-h">
+    <div class="paper sheet review-sheet">
+      <h2 id="rf-h" class="display-s">Your review</h2>
+      <form class="bulk-form review-form" id="review-form" aria-labelledby="rf-h" novalidate>
+        <div class="field">
+          <label for="v-name">Your name</label>
+          <input id="v-name" name="name" type="text" autocomplete="name" required>
+          <p class="err" id="v-name-err" hidden>Please add your name.</p>
+        </div>
+        <div class="field">
+          <label for="v-email">Your email <span class="opt">(never published)</span></label>
+          <input id="v-email" name="email" type="email" autocomplete="email" required>
+          <p class="err" id="v-email-err" hidden>Please enter an email address like name@school.org.</p>
+        </div>
+        <div class="field">
+          <label for="v-role">What you teach or do <span class="opt">(optional)</span></label>
+          <input id="v-role" name="role" type="text" placeholder="e.g., 7th grade science teacher">
+        </div>
+        <div class="field">
+          <label for="v-school">School <span class="opt">(optional)</span></label>
+          <input id="v-school" name="school" type="text" autocomplete="organization">
+        </div>
+        <fieldset class="field field-wide">
+          <legend>Your rating</legend>
+          <div class="stars">
+            <label class="check"><input type="radio" name="rating" value="5"> 5 · Loved it</label>
+            <label class="check"><input type="radio" name="rating" value="4"> 4</label>
+            <label class="check"><input type="radio" name="rating" value="3"> 3</label>
+            <label class="check"><input type="radio" name="rating" value="2"> 2</label>
+            <label class="check"><input type="radio" name="rating" value="1"> 1</label>
+          </div>
+          <p class="err" id="v-rating-err" hidden>Please pick a rating.</p>
+        </fieldset>
+        <div class="field field-wide">
+          <label for="v-text">Your review</label>
+          <textarea id="v-text" name="review" rows="6" required placeholder="What did you change in your room, and what happened?"></textarea>
+          <p class="err" id="v-text-err" hidden>Please write a sentence or two.</p>
+        </div>
+        <fieldset class="field field-wide">
+          <legend class="visually-hidden">Permission</legend>
+          <label class="check"><input type="checkbox" name="permission" value="yes"> You may share my review on this website with my name and role (never my email).</label>
+        </fieldset>
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="v-website">Leave this empty</label>
+          <input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field-wide form-foot">
+          <button class="btn btn-sky" type="submit">Send my review</button>
+          <p class="status" id="v-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <p class="legal"><a href="index.html">The Liturgical Classroom</a> · <a href="https://www.attendingtowhatmatters.com/">attendingtowhatmatters.com</a></p>
+  <p class="legal">© 2026 Adam Bond · Published by Common, LLC</p>
+</footer>
+<script src="review.js"></script>
+</body>
+</html>

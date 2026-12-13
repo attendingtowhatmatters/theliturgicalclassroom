@@ -1,0 +1,112 @@
+/* The Liturgical Classroom: additions to the shared styles.css from attendingtowhatmatters.com
+   (same navy board, white paper, sky mats, marker notes, red pen only for the myth). */
+
+.masthead .btn-small { margin-left: auto; }
+.close .legal a, .on-board-body a { color: #fff; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.55fr minmax(0, 17rem); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(1.5rem, 4vw, 3rem); }
+.hero .display { font-size: clamp(2.3rem, 5vw, 4rem); }
+.hero .on-board-body { max-width: 36rem; }
+.callout { display: inline-block; background: var(--sky); color: var(--ink); font: 800 .95rem/1.2 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: .06em; padding: .5rem .9rem .45rem; margin-bottom: 1.2rem; }
+.hero-mat { transform: rotate(1.2deg); justify-self: center; }
+.hero-mat .cover, .about-mat .cover, .close-mat .cover { box-shadow: 0 1px 2px rgba(3, 32, 61, .35); }
+
+/* the buy button: big, two lines, repeated down the page */
+.buy-block { margin-top: 1.8rem; display: grid; justify-items: start; gap: .7rem; }
+.buy-center { justify-items: center; margin-top: 2.5rem; }
+.btn-buy { flex-direction: column; gap: .2rem; min-height: 4.2rem; padding: .9rem 2rem; font-size: 1.2rem; }
+.btn-buy small { font: 600 .92rem/1.2 var(--body); }
+.assure { font-size: .95rem; color: var(--sky-ink); }
+.paper .assure { color: var(--ink-soft); }
+
+/* problem */
+.problem > p:not(.fast) { max-width: 40rem; margin-top: 1rem; }
+.problem .fast + p { margin-top: 0; }
+.crosses { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: .8rem; max-width: 44rem; }
+.crosses li { position: relative; padding-left: 2rem; }
+.crosses li::before { content: "•"; position: absolute; left: .4rem; top: -.1rem; font: 400 1.6rem/1.3 var(--marker); color: var(--ink); }
+
+/* song story on the board */
+.story { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.story .on-board-body + .on-board-body { margin-top: 1rem; }
+
+/* the myth, graded in red pen (the one place red appears) */
+.myth-sheet > p { max-width: 42rem; margin-top: 1rem; }
+.myth-sheet .myth { margin: 1.4rem 0 1.2rem; max-width: 34rem; }
+.myth-sheet .graded { margin-left: 0; margin-top: .6rem; }
+
+/* about */
+.about-row { display: grid; grid-template-columns: minmax(0, 13rem) 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.about-mat { transform: rotate(-1.5deg); }
+.about-row .on-board-body + .on-board-body { margin-top: 1rem; }
+
+/* inside the book */
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.part { padding: 1.5rem 1.5rem 1.7rem; display: flex; flex-direction: column; gap: .8rem; }
+.part-label { background: var(--sky); color: var(--ink); margin: -1.5rem -1.5rem .4rem; padding: .7rem 1.5rem .6rem; font: 800 .95rem/1.2 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: .06em; }
+.part ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.part li { font-size: 1rem; color: var(--ink-soft); line-height: 1.5; }
+.part li strong { color: var(--ink); }
+.part h3 { font: 800 1.2rem/1.25 var(--body); }
+.part > p:not(.part-label) { font-size: 1rem; color: var(--ink-soft); flex: 1; }
+.part .btn { align-self: flex-start; }
+
+/* free */
+.free { display: grid; grid-template-columns: .9fr 1.3fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.free > div p:not(.fast) { color: var(--ink-soft); }
+.costs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.costs li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .75rem 0; border-bottom: 2px solid var(--paper-rule); font-size: 1.02rem; }
+.costs li:last-child { border-bottom: 0; }
+.tag { flex: none; font: 400 1.05rem/1.2 var(--marker); color: var(--ink); white-space: nowrap; }
+
+/* research */
+.research { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.stats { margin: 0; padding: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.5rem; }
+.stats dt { font: 900 clamp(1.6rem, 3vw, 2.2rem)/1 var(--display); font-stretch: 112%; color: var(--ink); }
+.stats dd { margin: .35rem 0 0; font-size: 1rem; color: var(--ink-soft); }
+
+/* objections */
+.objections { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2.5rem; margin-top: 1.8rem; }
+.objections h3 { font: 800 1.15rem/1.3 var(--body); margin-bottom: .4rem; }
+.objections p { color: var(--ink-soft); }
+
+/* FAQ */
+.faq { padding-block: clamp(1rem, 2.5vw, 2rem); }
+.faq details { border-bottom: 2px solid var(--paper-rule); }
+.faq details:last-child { border-bottom: 0; }
+.faq summary { cursor: pointer; padding: 1rem 0; font: 800 1.15rem/1.3 var(--body); }
+.faq summary:hover { color: var(--sky-deep); }
+.faq details p { padding: 0 0 1.2rem; color: var(--ink-soft); max-width: 46rem; }
+.faq a { color: var(--board); font-weight: 700; }
+
+/* close */
+.close-mat { width: 9rem; margin: 0 auto 2rem; transform: rotate(-1deg); }
+.close .btn-buy { margin-bottom: 2rem; }
+
+mark.todo { background: #ffe58a; color: var(--ink); padding: 0 .25em; }
+
+@media (max-width: 1000px) {
+  .parts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .hero, .story, .about-row, .free, .research { grid-template-columns: 1fr; }
+  .hero-mat { width: min(11rem, 42%); justify-self: start; }
+  .about-mat { width: min(9rem, 36%); }
+  .parts, .objections { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .btn-buy { width: 100%; }
+  .stats { grid-template-columns: 1fr; }
+}
+
+.hero .on-board-body + .on-board-body { margin-top: 1rem; }
+
+/* launch price: the regular price, struck through */
+.was { opacity: .75; text-decoration-thickness: .1em; }
+
+/* review form (reuses the bulk-form field styles from styles.css) */
+.review-sheet .display-s { margin-bottom: 1.5rem; }
+.stars { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.check input[type=radio] { accent-color: var(--board); }
+.field textarea::placeholder, .field input::placeholder { color: #6b7182; }
