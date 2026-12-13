@@ -1,6 +1,6 @@
 // Review form: inline validation, then send to Adam's Google Apps Script (source: scripts/review-email.gs),
 // which emails adam@attendingtowhatmatters.com the review with a CSV attached.
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz-58oZsVdA54zMg1VL3OUN9VK8XxpggfmzeRiO2qWP8AU8NsugRiRYA72vrYsiqkZf/exec';
 
 const form = document.getElementById('review-form');
 if (form) {
