@@ -1,6 +1,6 @@
 # The Liturgical Classroom (Adam Bond's eBook sales site)
 
-Static site for theliturgicalclassroom.com: `index.html` (long-form sales page), `thanks.html` (after purchase), `review.html` + `review.js` (reader reviews), `book.css` on top of `styles.css` (copied from attendingtowhatmatters.com; its DESIGN.md describes the look: navy board, white paper, sky mats, Permanent Marker notes, red only for the myth). No build step. Published by GitHub Pages from the `main` branch root.
+Static site for theliturgicalclassroom.com: `index.html` (long-form sales page), `thanks.html` (after purchase), `review.html` + `review.js` (reader reviews), `book.css` on top of `styles.css` (copied from attendingtowhatmatters.com; its DESIGN.md describes the look: navy board, white paper, sky mats, Permanent Marker notes, red only for the myth). No build step. Pushing to `main` publishes through `.github/workflows/pages.yml`, which copies only the public site files; a new file the page needs must be added to its copy step.
 
 Adam Bond is not a programmer and works through Claude. Report in plain language with screenshots; skip code jargon.
 
