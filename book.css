@@ -110,3 +110,6 @@ mark.todo { background: #ffe58a; color: var(--ink); padding: 0 .25em; }
 .stars { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
 .check input[type=radio] { accent-color: var(--board); }
 .field textarea::placeholder, .field input::placeholder { color: #6b7182; }
+
+/* link to the online Four Soils audit (thanks.html) */
+.audit-link { margin-top: 1.2rem; }
