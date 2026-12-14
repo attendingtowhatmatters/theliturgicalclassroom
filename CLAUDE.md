@@ -14,3 +14,4 @@ Adam Bond is not a programmer and works through Claude. Report in plain language
 - **Pricing:** $4.99 launch price, regular price $14.99 (shown struck through). When Adam moves to $14.99, update every button and the "Launch price" line, and remove the struck-through price. No refunds: "all sales are final".
 - **Reviews:** `review.html` posts to a Google Apps Script in Adam's account (`scripts/review-email.gs`; URL goes in `ENDPOINT` in `review.js`). Reviews are never shown automatically; add one to the page only when Adam forwards it and the reader gave permission.
 - **Domain:** DNS is in Adam's GoDaddy account; he makes DNS changes himself, guided step by step.
+- **If a publish run fails** with "No artifacts named \"github-pages\"" (a GitHub glitch seen 2026-12-14, not a page problem): wait a minute and start a fresh run with `gh workflow run pages.yml --ref main`; a plain re-run may fail again.
