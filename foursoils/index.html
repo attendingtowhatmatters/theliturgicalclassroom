@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03203D">
+<title>The Four Soils Room Audit · The Liturgical Classroom</title>
+<meta name="description" content="Score your classroom on the four soils of attention and get a recommended starting point from The Liturgical Classroom.">
+<meta property="og:title" content="The Four Soils Room Audit, from The Liturgical Classroom">
+<meta property="og:description" content="Score your classroom on the four soils of attention and find where to start.">
+<meta property="og:image" content="https://theliturgicalclassroom.com/assets/img/liturgical-classroom-cover-640x1024.jpg">
+<link rel="icon" href="../assets/img/Pug-for-Navy-Backgrounds_Favicon_512x512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../book.css">
+<style>
+/* Four Soils Room Audit (Appendix A online), on top of styles.css + book.css */
+.audit-intro { max-width: 52rem; padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+.audit-intro .display { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: .2rem; }
+.audit-intro .on-board-body + .on-board-body { margin-top: .9rem; }
+.scale { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; padding: 0; list-style: none; }
+.scale li { background: var(--board-deep); border: 1px solid rgba(169, 203, 228, .35); padding: .4rem .8rem; font-size: .95rem; color: var(--board-ink); }
+.scale b { color: #fff; }
+
+.audit { max-width: 52rem; padding-bottom: 0; }
+.soil { margin-bottom: clamp(1.8rem, 4vw, 2.6rem); padding: 0 1.6rem .6rem; }
+.soil-head { display: flex; justify-content: space-between; align-items: center; gap: .3rem 1rem; flex-wrap: wrap; }
+.soil-head h2 { margin: 0; }
+.soil-head .sub { display: block; font: 600 .85rem/1.3 var(--body); text-transform: none; letter-spacing: 0; margin-top: .2rem; }
+.tally { font: 400 1.15rem/1 var(--marker); white-space: nowrap; }
+.q { border: 0; margin: 0; padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--paper-rule); min-width: 0; }
+.soil-head + .q { border-top: 0; padding-top: .2rem; }
+.q legend { padding: 0; float: left; width: 100%; margin-bottom: .7rem; font-size: 1.05rem; }
+.q legend + * { clear: both; }
+.q .qnum { font-weight: 800; color: var(--sky-deep); margin-right: .35rem; }
+.opts { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; max-width: 22rem; }
+.opts input { position: absolute; opacity: 0; pointer-events: none; }
+.opts label { display: flex; align-items: center; justify-content: center; height: 2.75rem; border: 2px solid var(--paper-rule); background: #fff; font-weight: 800; color: var(--ink-soft); cursor: pointer; user-select: none; transition: background .15s, border-color .15s, color .15s; }
+.opts label:hover { border-color: var(--sky); }
+.opts input:focus-visible + label { outline: 3px solid var(--board); outline-offset: 2px; }
+.opts input:checked + label { background: var(--board); border-color: var(--board); color: #fff; }
+.ends { display: flex; justify-content: space-between; max-width: 22rem; font-size: .8rem; color: var(--ink-soft); margin-top: .3rem; }
+
+.audit-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; margin: 0 0 clamp(3rem, 7vw, 5rem); }
+.btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px var(--sky); }
+.btn-ghost:hover { background: rgba(99, 156, 197, .15); }
+.paper .btn-ghost { color: var(--board); box-shadow: inset 0 0 0 2px var(--board); }
+.progress { color: var(--sky-ink); font-weight: 600; }
+button.btn { font-family: inherit; border: 0; cursor: pointer; }
+
+#results { display: none; max-width: 52rem; }
+#results.show { display: block; }
+#results .error { color: #fff; font-weight: 700; background: var(--board-deep); border-left: 5px solid var(--sky); padding: 1rem 1.2rem; }
+.results-sheet .strip { margin: 0 0 1.2rem; display: inline-block; padding: .5rem .9rem .45rem; }
+.results-sheet .display-s { margin-bottom: .6rem; }
+.note { color: var(--ink-soft); font-size: .95rem; }
+.bars { display: grid; gap: 1rem; margin: 1.6rem 0; }
+.bar .row { display: flex; justify-content: space-between; gap: .6rem; font-weight: 800; color: var(--ink); margin-bottom: .35rem; }
+.bar .row span:last-child { color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+.start-here { white-space: nowrap; font: 400 1rem/1 var(--marker); color: var(--sky-deep); margin-left: .5rem; }
+.track { height: .9rem; background: var(--paper-rule); overflow: hidden; }
+.fill { height: 100%; background: var(--sky); width: 0; transition: width .6s var(--ease-out); }
+.bar.low .fill { background: var(--board); }
+.rec { border-left: 6px solid var(--sky); background: #eef4fa; padding: 1rem 1.2rem; margin: 1rem 0; }
+.rec h3 { font: 800 1.1rem/1.25 var(--body); margin-bottom: .3rem; }
+.audit-cta { margin-top: 2rem; padding-top: 1.6rem; border-top: 2px solid var(--paper-rule); }
+.audit-cta h3 { font: 800 1.2rem/1.25 var(--body); margin-bottom: .4rem; }
+.audit-cta p { margin-bottom: 1rem; color: var(--ink-soft); }
+.audit-cta .btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+.print-row { margin-top: 1.2rem; }
+.close .legal cite, .close .legal em { color: #fff; }
+
+@media (max-width: 520px) {
+  .soil { padding: 0 1.1rem .4rem; }
+  .soil .strip { margin-left: -1.1rem; margin-right: -1.1rem; padding-left: 1.1rem; padding-right: 1.1rem; }
+  .audit-actions .btn, .audit-cta .btn { width: 100%; }
+}
+@media print {
+  .masthead, .audit-intro, .audit, .audit-actions, .audit-cta, .print-row, .close, .skip { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  #results { display: block !important; max-width: none; padding: 0; }
+  .results-sheet { box-shadow: none; padding: 0; }
+  .fill, .track, .strip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="https://www.attendingtowhatmatters.com/" aria-label="Attending to What Matters, main site">
+    <img src="../assets/img/Pug-for-Navy-Backgrounds_Square-Icon_1024x1024.png" alt="" width="44" height="44">
+    <span>Attending to<br>What Matters</span>
+  </a>
+  <a class="btn btn-sky btn-small buy payhip-buy-button" href="https://payhip.com/b/FUrHi" data-product="FUrHi" data-theme="none" data-success-url="https://theliturgicalclassroom.com/thanks.html">Get the eBook</a>
+</header>
+
+<main id="main">
+  <section class="section audit-intro" aria-labelledby="audit-h">
+    <p class="callout">Appendix A, online</p>
+    <h1 id="audit-h" class="display on-board">The Four Soils Room Audit</h1>
+    <p class="fast on-board">Where should you start?</p>
+    <p class="on-board-body">Score each statement from 1 to 5. Your results show how healthy the soil in your classroom is for each type of attention, and where to start.</p>
+    <p class="on-board-body">Take the audit before you begin the thirty-day plan, and again at the end.</p>
+    <ul class="scale" aria-label="Scoring scale">
+      <li><b>1</b> = Not at all true of my room</li>
+      <li><b>3</b> = Sometimes true</li>
+      <li><b>5</b> = Consistently true</li>
+    </ul>
+  </section>
+
+  <div class="section audit">
+    <form id="audit" novalidate></form>
+    <div class="audit-actions">
+      <button type="button" class="btn btn-sky" id="score">See my results</button>
+      <button type="button" class="btn btn-ghost" id="reset">Start over</button>
+      <span class="progress" id="progress" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <section class="section" id="results" aria-live="polite"></section>
+
+  <!-- Moved into the results when they appear, so Payhip's checkout stays attached to the buy button. -->
+  <div hidden>
+    <div class="audit-cta" id="audit-cta">
+      <h3>Take your next step</h3>
+      <p>Come back after the thirty-day plan in Chapter 12 and take the audit again to see how your soil has changed.</p>
+      <div class="btns">
+        <a class="btn btn-sky buy payhip-buy-button" href="https://payhip.com/b/FUrHi" data-product="FUrHi" data-theme="none" data-success-url="https://theliturgicalclassroom.com/thanks.html">Get the eBook</a>
+        <a class="btn btn-ghost" href="https://www.attendingtowhatmatters.com/#fit-check">Bring this to your whole faculty</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="close">
+  <p class="close-line">The room is always teaching. Make it teach attention.</p>
+  <a class="btn btn-sky buy payhip-buy-button" href="https://payhip.com/b/FUrHi" data-product="FUrHi" data-theme="none" data-success-url="https://theliturgicalclassroom.com/thanks.html">Get the eBook</a>
+  <p class="legal">From <a href="../"><cite>The Liturgical Classroom: How To Create A Classroom Environment That Sustains Student Attention</cite></a>. A practical companion to <cite>Better Than Goldfish</cite>.</p>
+  <p class="legal">Questions? <a href="mailto:adam@attendingtowhatmatters.com">adam@attendingtowhatmatters.com</a></p>
+  <p class="legal">© 2026 Adam Bond · Published by Common, LLC · <a href="https://www.attendingtowhatmatters.com/">attendingtowhatmatters.com</a></p>
+</footer>
+
+<script>
+const SOILS = [
+  { key:"path", title:"The Path", guards:"Protection against Fragmented Attention",
+    items:[
+      "Student desks hold only what students need for today's work.",
+      "The room is free of visual clutter that competes with the lesson.",
+      "Students know exactly what happens in the first two minutes of class.",
+      "Students move at planned intervals during every class period.",
+      "Interruptions are rare and brief, and the class recovers quickly."
+    ],
+    rec:"Start with Chapter 6 (the wheelhouse) and the Ten-Minute Timer in Chapter 8." },
+  { key:"rocky", title:"The Rocky Ground", guards:"Protection against Divided Attention",
+    items:[
+      "Materials from other classes are out of reach during my class.",
+      "Devices are closed or put away whenever they aren't needed.",
+      "Students have been taught that multitasking is a myth.",
+      "Tasks in my class are given one at a time, with clear instructions.",
+      "Students take notes by hand for at least part of each class."
+    ],
+    rec:"Start with Chapter 6 and Chapter 9 (the hand and the page)." },
+  { key:"thorns", title:"The Thorns", guards:"Protection against Transient Attention",
+    items:[
+      "I begin class through a routine, not by raising my voice or using an attention-getter.",
+      "I rarely need sirens (a sharp voice, a clap, flicking the lights) to regain focus.",
+      "When I use surprise, it is the first step of a longer arc, not the whole plan.",
+      "Disruptions become hinges to the next activity rather than battles.",
+      "The lighting in my room is calm rather than harsh."
+    ],
+    rec:"Start with the opening routine in Chapter 8 and the lighting section of Chapter 5." },
+  { key:"good", title:"The Good Soil", guards:"Conditions for Sustained Attention",
+    items:[
+      "My room includes curved lines in the desk layout, furniture or walls.",
+      "My walls connect my subject to the real world or display student work.",
+      "My class period follows a recognizable order every day.",
+      "My class has at least one call and answer and one sacred moment.",
+      "I end class on purpose, often with a cliff-hanger, and I dismiss students, not the bell.",
+      "I use analogy, metaphor or story in most lessons.",
+      "I plan at least some lessons around a path from surprise to revelation."
+    ],
+    rec:"Start with Chapter 4 (bend the straight lines) and Chapter 8 (your class liturgy)." }
+];
+const TOTAL = SOILS.reduce((n,s)=>n+s.items.length,0);
+const MAXALL = SOILS.reduce((n,s)=>n+s.items.length*5,0);
+const STORE = "foursoils-answers-v1";
+const form = document.getElementById("audit");
+const cta = document.getElementById("audit-cta");
+
+function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+form.innerHTML = SOILS.map(s=>`
+  <section class="paper soil" id="soil-${s.key}" aria-labelledby="h-${s.key}">
+    <div class="strip soil-head">
+      <h2 id="h-${s.key}">${s.title}<span class="sub">${s.guards}</span></h2>
+      <span class="tally" id="tally-${s.key}">0 / ${s.items.length*5}</span>
+    </div>
+    ${s.items.map((q,i)=>{
+      const name=`${s.key}-${i}`;
+      return `<fieldset class="q">
+        <legend><span class="qnum">${i+1}.</span>${esc(q)}</legend>
+        <div class="opts">${[1,2,3,4,5].map(v=>`
+          <input type="radio" id="${name}-${v}" name="${name}" value="${v}">
+          <label for="${name}-${v}" aria-label="${v}">${v}</label>`).join("")}
+        </div>
+        <div class="ends" aria-hidden="true"><span>Not true</span><span>Consistently true</span></div>
+      </fieldset>`;}).join("")}
+  </section>`).join("");
+
+function read(){
+  return SOILS.map(s=>{
+    const vals=s.items.map((_,i)=>{const c=form.querySelector(`input[name="${s.key}-${i}"]:checked`);return c?+c.value:null;});
+    const score=vals.reduce((a,v)=>a+(v||0),0);
+    return {s,vals,score,max:s.items.length*5,answered:vals.filter(v=>v!==null).length};
+  });
+}
+function update(){
+  const r=read(); let done=0; const save={};
+  r.forEach(x=>{ document.getElementById("tally-"+x.s.key).textContent=`${x.score} / ${x.max}`; done+=x.answered; x.vals.forEach((v,i)=>{ if(v) save[`${x.s.key}-${i}`]=v; }); });
+  document.getElementById("progress").textContent=`${done} of ${TOTAL} answered`;
+  try{ localStorage.setItem(STORE, JSON.stringify(save)); }catch(e){}
+}
+function restore(){
+  try{
+    const save=JSON.parse(localStorage.getItem(STORE)||"{}");
+    Object.entries(save).forEach(([k,v])=>{ const el=document.getElementById(`${k}-${v}`); if(el) el.checked=true; });
+  }catch(e){}
+}
+function firstUnanswered(){
+  return [...form.querySelectorAll("fieldset.q")].find(f=>!f.querySelector("input:checked"));
+}
+function showResults(){
+  const r=read();
+  const missing=r.reduce((n,x)=>n+(x.s.items.length-x.answered),0);
+  const box=document.getElementById("results");
+  if(missing){
+    const first=firstUnanswered();
+    box.className="section show";
+    box.innerHTML=`<p class="error">Please answer all ${TOTAL} statements. ${missing} still need a score.</p>`;
+    if(first){ first.scrollIntoView({behavior:"smooth",block:"center"}); const inp=first.querySelector("input"); if(inp) inp.focus({preventScroll:true}); }
+    return;
+  }
+  const pct=r.map(x=>x.score/x.max);
+  const min=Math.min(...pct);
+  const low=r.filter((x,i)=>Math.abs(pct[i]-min)<1e-9);
+  const total=r.reduce((a,x)=>a+x.score,0);
+  box.className="section show";
+  box.innerHTML=`
+    <div class="paper sheet results-sheet">
+      <p class="strip">Your results</p>
+      <h2 class="display-s">${low.length===1?`Start with ${low[0].s.title}`:`Start with ${low.map(x=>x.s.title).join(" and ")}`}</h2>
+      <p class="note">Higher scores mean healthier soil. Your overall score is ${total} out of ${MAXALL}.</p>
+      <div class="bars">${r.map((x,i)=>`
+        <div class="bar${low.includes(x)?" low":""}">
+          <div class="row"><span>${x.s.title}${low.includes(x)?'<span class="start-here">Start here</span>':''}</span><span>${x.score} / ${x.max}</span></div>
+          <div class="track"><div class="fill" data-w="${Math.round(pct[i]*100)}"></div></div>
+        </div>`).join("")}
+      </div>
+      ${low.map(x=>`<div class="rec"><h3>Lowest score: ${x.s.title}</h3><p>${x.s.rec}</p></div>`).join("")}
+      <p class="note">The Good Soil has seven statements and the other soils have five, so sections are compared by percentage of their possible score.</p>
+      <div class="print-row"><button type="button" class="btn btn-ghost" id="print">Print or save my results</button></div>
+      <div id="cta-slot"></div>
+    </div>`;
+  document.getElementById("cta-slot").replaceWith(cta);
+  document.getElementById("print").addEventListener("click",()=>window.print());
+  requestAnimationFrame(()=>box.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+form.addEventListener("change",update);
+document.getElementById("score").addEventListener("click",showResults);
+document.getElementById("reset").addEventListener("click",()=>{
+  form.reset(); try{localStorage.removeItem(STORE);}catch(e){}
+  const box=document.getElementById("results");
+  document.querySelector("main > div[hidden]").appendChild(cta);
+  box.className="section"; box.innerHTML=""; update();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+restore(); update();
+</script>
+<!-- Payhip checkout: the buy buttons open Payhip's checkout over the page; without JavaScript they go to the Payhip product page. -->
+<script src="https://payhip.com/payhip.js"></script>
+</body>
+</html>
